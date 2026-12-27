@@ -37,8 +37,9 @@
     border: 1px solid rgba(79,195,247,0.45);
     border-radius: 14px;
     box-shadow: 0 0 34px rgba(79,195,247,0.22), inset 0 0 40px rgba(79,195,247,0.04);
-    padding: 22px 20px;
+    padding: 22px 18px;
     animation: fadeIn .6s ease;
+    position: relative;
   }
   @keyframes fadeIn { from { opacity:0; transform: translateY(12px);} to {opacity:1; transform:none;} }
 
@@ -63,12 +64,26 @@
     text-align: center;
     font-size: 11px;
     color: #4a5a75;
-    margin-top: 10px;
+    margin-top: 8px;
     letter-spacing: 1px;
   }
 
+  .rest-banner {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(80,120,255,0.2), rgba(124,77,255,0.2));
+    border: 1px solid rgba(127,170,255,0.6);
+    color: #cfe2ff;
+    font-size: 12px;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+  .rest-banner.show { display: block; }
+
   .player {
-    margin-top: 18px;
+    margin-top: 14px;
     padding: 14px 16px;
     border: 1px solid rgba(79,195,247,0.25);
     border-radius: 10px;
@@ -78,9 +93,10 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
+    gap: 10px;
   }
   .level-label {
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 2px;
     color: #6b8ab0;
     text-transform: uppercase;
@@ -94,15 +110,44 @@
   }
   .rank-badge {
     display: inline-block;
-    padding: 3px 12px;
+    padding: 3px 10px;
     border-radius: 6px;
     font-weight: 800;
-    font-size: 15px;
+    font-size: 14px;
     letter-spacing: 1px;
     background: linear-gradient(135deg, #7c4dff, #4fc3f7);
     color: #08101c;
     box-shadow: 0 0 18px rgba(124,77,255,0.6);
   }
+  .hunter-meta {
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    flex: 1;
+    min-width: 130px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(13,26,46,0.75);
+    border: 1px solid rgba(127,224,255,0.22);
+    font-size: 12px;
+    color: #b8d8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .meta-pill span:first-child {
+    color: #6b8ab0;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 9.5px;
+  }
+  .meta-pill strong { color: #7fe0ff; letter-spacing: 0.5px; }
+  .meta-pill.power strong { color: #ffd479; text-shadow: 0 0 10px rgba(255,212,121,0.45); }
+
   .xp-bar {
     height: 10px;
     background: #0d1a2e;
@@ -127,13 +172,78 @@
   }
 
   .section-title {
-    margin: 22px 0 8px;
+    margin: 20px 0 8px;
     font-size: 12px;
     letter-spacing: 3px;
     color: #5f7391;
     text-transform: uppercase;
     text-align: center;
   }
+
+  /* === Статусы === */
+  .badges-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 10.5px;
+    font-weight: 600;
+    border: 1px solid rgba(79,195,247,0.16);
+    background: rgba(16,26,46,0.55);
+    color: #4b5f7a;
+    transition: all .25s;
+  }
+  .badge-pill.unlocked {
+    border-color: rgba(80,255,180,0.55);
+    background: rgba(24,58,48,0.45);
+    color: #8ff5cc;
+    box-shadow: 0 0 10px rgba(80,255,180,0.15);
+  }
+  .badge-pill .b-icon { font-size: 12px; }
+
+  /* === Лента 7 дней === */
+  .week-strip {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  .day-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 2px;
+    border-radius: 9px;
+    background: rgba(16,26,46,0.6);
+    border: 1px solid rgba(79,195,247,0.14);
+    font-size: 9.5px;
+    color: #5f7391;
+  }
+  .day-cell .day-ico {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    background: rgba(13,26,46,0.8);
+    border: 1px solid rgba(79,195,247,0.15);
+  }
+  .day-cell.done {
+    border-color: rgba(80,255,180,0.5);
+    background: rgba(24,58,48,0.4);
+    color: #8ff5cc;
+  }
+  .day-cell.done .day-ico {
+    background: rgba(43,214,123,0.25);
+    border-color: rgba(80,255,180,0.7);
+  }
+  .day-cell.rest {
+    border-color: rgba(127,170,255,0.5);
+    background: rgba(40,60,120,0.35);
+    color: #b8d0ff;
+  }
+  .day-cell.today { box-shadow: 0 0 10px rgba(127,224,255,0.25); }
 
   /* === Характеристики === */
   .stat-points-banner {
@@ -166,12 +276,7 @@
     color: #7fe0ff;
     text-shadow: 0 0 12px rgba(127,224,255,0.8);
   }
-
-  .stats-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .stat-card {
     background: rgba(20,32,58,0.7);
     border: 1px solid rgba(79,195,247,0.2);
@@ -181,71 +286,29 @@
     flex-direction: column;
     gap: 8px;
   }
-  .stat-head {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    font-weight: 600;
-    color: #b8cfe6;
-    letter-spacing: 0.5px;
-  }
+  .stat-head { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #b8cfe6; }
   .stat-icon { font-size: 17px; }
-  .stat-foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .stat-val {
-    font-size: 22px;
-    font-weight: 800;
-    color: #7fe0ff;
-    font-variant-numeric: tabular-nums;
-    text-shadow: 0 0 10px rgba(79,195,247,0.5);
-  }
-  .stat-ctrl {
-    display: flex;
-    gap: 5px;
-  }
+  .stat-foot { display: flex; justify-content: space-between; align-items: center; }
+  .stat-val { font-size: 22px; font-weight: 800; color: #7fe0ff; font-variant-numeric: tabular-nums; text-shadow: 0 0 10px rgba(79,195,247,0.5); }
+  .stat-ctrl { display: flex; gap: 5px; }
   .sbtn {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
+    width: 34px; height: 34px; border-radius: 8px;
     border: 1px solid rgba(79,195,247,0.3);
-    background: rgba(13,26,46,0.8);
-    color: #7fe0ff;
-    font-size: 18px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    padding: 0;
-    user-select: none;
-    touch-action: manipulation;
-    transition: all .15s;
+    background: rgba(13,26,46,0.8); color: #7fe0ff;
+    font-size: 18px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; padding: 0; user-select: none; touch-action: manipulation; transition: all .15s;
   }
-  .sbtn.plus {
-    border-color: rgba(80,255,180,0.55);
-    color: #7ff0c0;
-  }
-  .sbtn.plus:not(:disabled) {
-    box-shadow: 0 0 10px rgba(80,255,180,0.25);
-  }
+  .sbtn.plus { border-color: rgba(80,255,180,0.55); color: #7ff0c0; }
+  .sbtn.plus:not(:disabled) { box-shadow: 0 0 10px rgba(80,255,180,0.25); }
   .sbtn:active:not(:disabled) { transform: scale(0.9); }
   .sbtn:disabled { opacity: 0.22; cursor: default; box-shadow: none; }
-  .sbtn.minus:hover:not(:disabled) {
-    border-color: rgba(255,120,120,0.7);
-    color: #ff9a9a;
-  }
+  .sbtn.minus:hover:not(:disabled) { border-color: rgba(255,120,120,0.7); color: #ff9a9a; }
 
   /* === Задания === */
   .quest {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px;
-    margin-top: 10px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 12px; margin-top: 9px;
     background: rgba(20,32,58,0.7);
     border: 1px solid rgba(79,195,247,0.2);
     border-radius: 10px;
@@ -258,226 +321,232 @@
   }
   .quest-icon { font-size: 20px; flex-shrink: 0; }
   .quest-body { flex: 1; min-width: 0; }
-  .quest-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 8px;
-  }
-  .quest-name {
-    font-size: 15px;
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .quest.done .quest-name {
-    text-decoration: line-through;
-    color: #7a9ab8;
-  }
-  .quest-progress {
-    font-size: 12px;
-    color: #9fb8d4;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .quest-bar {
-    height: 6px;
-    background: #0d1a2e;
-    border-radius: 4px;
-    overflow: hidden;
-    margin-top: 6px;
-    border: 1px solid rgba(79,195,247,0.15);
-  }
+  .quest-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .quest-name { font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .quest.done .quest-name { text-decoration: line-through; color: #7a9ab8; }
+  .quest-progress { font-size: 12px; color: #9fb8d4; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .quest-bar { height: 6px; background: #0d1a2e; border-radius: 4px; overflow: hidden; margin-top: 6px; border: 1px solid rgba(79,195,247,0.15); }
   .quest-bar-fill {
-    height: 100%;
-    width: 0%;
+    height: 100%; width: 0%;
     background: linear-gradient(90deg, #2a6fd6, #7fe0ff);
     box-shadow: 0 0 8px rgba(127,224,255,0.7);
     transition: width .35s cubic-bezier(.2,.8,.2,1);
   }
-  .quest.done .quest-bar-fill {
-    background: linear-gradient(90deg, #1fa85f, #2bd67b);
-    box-shadow: 0 0 8px rgba(43,214,123,0.8);
-  }
-  .quest-bottom {
-    display: flex;
-    justify-content: space-between;
-    font-size: 10.5px;
-    margin-top: 5px;
-    color: #6b8ab0;
-  }
-  .quest-xp { color: #7fe0ff; font-weight: 700; }
+  .quest.done .quest-bar-fill { background: linear-gradient(90deg, #1fa85f, #2bd67b); box-shadow: 0 0 8px rgba(43,214,123,0.8); }
+  .quest-bottom { display: flex; justify-content: space-between; font-size: 10.5px; margin-top: 5px; color: #6b8ab0; gap: 6px; }
+  .quest-xp { color: #7fe0ff; font-weight: 700; white-space: nowrap; }
   .quest.done .quest-xp { color: #2bd67b; }
-  .quest-hint { opacity: 0.65; }
+  .quest-hint { opacity: 0.75; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-  .btn-col {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    flex-shrink: 0;
-  }
+  .btn-col { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; position: relative; }
   .step-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
+    width: 42px; height: 42px; border-radius: 10px;
     border: 1px solid rgba(79,195,247,0.35);
-    background: rgba(13,26,46,0.7);
-    color: #7fe0ff;
-    font-size: 26px;
-    font-weight: 800;
-    line-height: 1;
-    cursor: pointer;
-    transition: all .15s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    user-select: none;
-    touch-action: manipulation;
-  }
-  .step-btn:hover:not(:disabled) {
-    border-color: rgba(127,224,255,0.8);
-    background: rgba(30,60,100,0.8);
-    box-shadow: 0 0 12px rgba(127,224,255,0.35);
+    background: rgba(13,26,46,0.7); color: #7fe0ff;
+    font-size: 24px; font-weight: 800; line-height: 1;
+    cursor: pointer; transition: all .15s;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0; user-select: none; touch-action: manipulation;
   }
   .step-btn:active:not(:disabled) { transform: scale(0.92); }
   .step-btn.plus { border-color: rgba(80,255,180,0.5); color: #7ff0c0; }
-  .step-btn.plus:hover:not(:disabled) {
-    border-color: rgba(80,255,180,0.9);
-    background: rgba(24,58,48,0.8);
-    box-shadow: 0 0 12px rgba(80,255,180,0.4);
-  }
-  .step-btn.minus:hover:not(:disabled) {
-    border-color: rgba(255,120,120,0.7);
-    color: #ff9a9a;
-    background: rgba(60,20,20,0.5);
-  }
+  .step-btn.minus:hover:not(:disabled) { border-color: rgba(255,120,120,0.7); color: #ff9a9a; background: rgba(60,20,20,0.5); }
   .step-btn:disabled { opacity: 0.25; cursor: default; }
-  .step-btn.just-clicked { animation: btnPop .25s ease; }
-  @keyframes btnPop {
-    0%   { transform: scale(1); }
-    50%  { transform: scale(1.15); box-shadow: 0 0 18px rgba(127,224,255,0.7); }
-    100% { transform: scale(1); }
+
+  /* Всплывашка +XP */
+  .float-pop {
+    position: fixed;
+    pointer-events: none;
+    font-weight: 800;
+    font-size: 13px;
+    color: #7fe0ff;
+    text-shadow: 0 0 10px rgba(127,224,255,0.9);
+    animation: floatUp .85s ease-out forwards;
+    z-index: 200;
+    white-space: nowrap;
+  }
+  .float-pop.minus { color: #ff9a9a; text-shadow: 0 0 10px rgba(255,120,120,0.8); }
+  .float-pop.gold { color: #ffd479; text-shadow: 0 0 10px rgba(255,212,121,0.9); }
+  @keyframes floatUp {
+    0%   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -34px) scale(1.15); }
   }
 
+  /* === Дневной бонус === */
+  .daily-bonus-wrap {
+    margin-top: 12px;
+    display: none;
+  }
+  .daily-bonus-wrap.show { display: block; }
+  .bonus-btn {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,212,121,0.75);
+    background: linear-gradient(135deg, rgba(255,184,77,0.22), rgba(124,77,255,0.2));
+    color: #ffe2a6;
+    font-weight: 800;
+    font-size: 13.5px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 24px rgba(255,184,77,0.25);
+    animation: bonusPulse 1.6s infinite;
+    text-align: center;
+  }
+  .bonus-btn:active { transform: scale(0.985); }
+  @keyframes bonusPulse {
+    0%,100% { box-shadow: 0 0 16px rgba(255,184,77,0.22); }
+    50% { box-shadow: 0 0 30px rgba(255,212,121,0.55); }
+  }
+  .bonus-claimed {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(80,255,180,0.55);
+    background: rgba(24,58,48,0.45);
+    color: #8ff5cc;
+    font-weight: 700;
+    font-size: 12.5px;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+  /* === Особые миссии === */
+  .mission-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+  .mission-tab {
+    padding: 8px 6px; border-radius: 9px;
+    border: 1px solid rgba(79,195,247,0.25);
+    background: rgba(20,32,58,0.65);
+    color: #8ba7c6; font-size: 11.5px; font-weight: 600;
+    text-align: center; cursor: pointer; transition: all .2s; line-height: 1.3;
+  }
+  .mission-tab .m-icon { display: block; font-size: 16px; margin-bottom: 2px; }
+  .mission-tab.active {
+    border-color: rgba(127,224,255,0.8);
+    background: linear-gradient(135deg, rgba(124,77,255,0.28), rgba(79,195,247,0.22));
+    color: #e6f6ff;
+    box-shadow: 0 0 14px rgba(124,77,255,0.35);
+  }
+  .mission-tab.done-tab { border-color: rgba(80,255,180,0.7); color: #8ff5cc; }
+
+  .mission-card {
+    padding: 13px 14px;
+    border-radius: 11px;
+    background: rgba(16,26,48,0.78);
+    border: 1px solid rgba(124,77,255,0.35);
+    box-shadow: inset 0 0 22px rgba(124,77,255,0.06);
+  }
+  .mission-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+  .mission-title { font-size: 15px; font-weight: 700; color: #cfe8ff; }
+  .mission-reward { font-size: 10.5px; color: #ffd479; font-weight: 700; text-align: right; }
+  .mission-ex {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 10px; margin-top: 7px;
+    border-radius: 8px;
+    background: rgba(13,24,44,0.75);
+    border: 1px solid rgba(79,195,247,0.14);
+    font-size: 12.5px;
+  }
+  .mission-ex.done { border-color: rgba(80,255,180,0.55); background: rgba(24,58,48,0.4); }
+  .mission-ex-info { flex: 1; min-width: 0; }
+  .mission-ex-name { font-weight: 600; color: #d6e8f8; }
+  .mission-ex-detail { font-size: 10.5px; color: #7b93b0; margin-top: 2px; }
+  .mission-ex.done .mission-ex-name { text-decoration: line-through; color: #7ea6c0; }
+  .mission-ex-ctrl { display: flex; align-items: center; gap: 6px; flex-shrink: 0; position: relative; }
+  .mission-ex-prog { font-size: 11px; color: #9fb8d4; font-variant-numeric: tabular-nums; }
+  .m-btn {
+    width: 34px; height: 34px; border-radius: 8px;
+    border: 1px solid rgba(80,255,180,0.5);
+    background: rgba(24,58,48,0.55); color: #7ff0c0;
+    font-size: 18px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; padding: 0; touch-action: manipulation;
+  }
+  .m-btn:active { transform: scale(0.9); }
+  .m-btn:disabled { opacity: 0.25; }
+  .m-btn.minus { border-color: rgba(255,120,120,0.4); color: #ff9a9a; background: rgba(60,20,20,0.4); }
+
+  /* === Настройки === */
+  .settings-panel {
+    display: none;
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 11px;
+    background: rgba(14,24,44,0.88);
+    border: 1px solid rgba(79,195,247,0.35);
+  }
+  .settings-panel.show { display: block; }
+  .settings-row {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 10px; margin-top: 9px; font-size: 12.5px; color: #a9c1da;
+  }
+  .settings-row input[type="number"] {
+    width: 92px; padding: 6px 8px; border-radius: 8px;
+    border: 1px solid rgba(79,195,247,0.35);
+    background: #0c172a; color: #7fe0ff; font-weight: 700; font-size: 13px;
+    text-align: center;
+  }
+  .settings-btn {
+    margin-top: 12px; width: 100%; padding: 10px;
+    border-radius: 9px; border: 1px solid rgba(80,255,180,0.55);
+    background: rgba(24,58,48,0.55); color: #8ff5cc;
+    font-weight: 700; font-size: 12.5px; letter-spacing: 0.5px; cursor: pointer;
+  }
+  .settings-btn.rest-active {
+    border-color: rgba(127,170,255,0.8);
+    background: rgba(40,60,120,0.55);
+    color: #cfe2ff;
+  }
+  .settings-note { font-size: 10.5px; color: #607694; margin-top: 8px; line-height: 1.45; }
+
   .streak-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 18px;
-    padding: 10px 14px;
-    background: rgba(20,32,58,0.5);
-    border-radius: 10px;
-    border: 1px solid rgba(79,195,247,0.15);
-    font-size: 13px;
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 16px; padding: 10px 14px;
+    background: rgba(20,32,58,0.5); border-radius: 10px;
+    border: 1px solid rgba(79,195,247,0.15); font-size: 13px;
   }
   .streak-row .label { color: #6b8ab0; letter-spacing: 1px; }
   .streak-row .value { color: #ffb84d; font-weight: 700; font-size: 15px; text-shadow: 0 0 10px rgba(255,184,77,0.6); }
 
   .complete-msg {
-    display: none;
-    margin-top: 18px;
-    padding: 14px;
-    text-align: center;
+    display: none; margin-top: 12px; padding: 12px; text-align: center;
     border-radius: 10px;
     background: linear-gradient(135deg, rgba(43,214,123,0.15), rgba(79,195,247,0.15));
     border: 1px solid rgba(80,255,180,0.7);
     box-shadow: 0 0 24px rgba(80,255,180,0.3);
-    color: #7ff0c0;
-    font-weight: 700;
-    letter-spacing: 2px;
-    font-size: 14px;
-    animation: pulse 1.6s infinite;
+    color: #7ff0c0; font-weight: 700; letter-spacing: 1.5px; font-size: 13px;
   }
   .complete-msg.show { display: block; }
-  @keyframes pulse {
-    0%,100% { box-shadow: 0 0 20px rgba(80,255,180,0.25); }
-    50% { box-shadow: 0 0 34px rgba(80,255,180,0.55); }
-  }
 
-  .levelup-flash {
-    position: fixed;
-    top: 50%;
-    left: 50%;
+  .toast-flash {
+    position: fixed; top: 50%; left: 50%;
     transform: translate(-50%, -50%) scale(0.8);
     background: linear-gradient(135deg, #7c4dff, #4fc3f7);
-    color: #08101c;
-    font-weight: 900;
-    font-size: 18px;
-    letter-spacing: 2px;
-    padding: 18px 28px;
-    border-radius: 14px;
+    color: #08101c; font-weight: 900; font-size: 16px; letter-spacing: 1.2px;
+    padding: 16px 24px; border-radius: 14px;
     box-shadow: 0 0 60px rgba(124,77,255,0.8);
-    opacity: 0;
-    pointer-events: none;
+    opacity: 0; pointer-events: none;
     transition: all .4s cubic-bezier(.2,.8,.2,1);
-    z-index: 100;
-    text-align: center;
-    white-space: nowrap;
-    max-width: 90vw;
+    z-index: 300; text-align: center; white-space: nowrap; max-width: 90vw;
   }
-  .levelup-flash.show {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
+  .toast-flash.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
-  .footer-note {
-    margin-top: 18px;
-    text-align: center;
-    font-size: 10.5px;
-    color: #3d4d68;
-    letter-spacing: 1px;
-    line-height: 1.6;
-  }
+  .footer-note { margin-top: 16px; text-align: center; font-size: 10.5px; color: #3d4d68; letter-spacing: 1px; }
 
-  .actions {
-    display: flex;
-    gap: 8px;
-    margin-top: 14px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
+  .actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
   .action-btn {
-    background: transparent;
-    border: 1px solid rgba(79,195,247,0.3);
-    color: #6b8ab0;
-    font-size: 11px;
-    padding: 6px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-    letter-spacing: 1px;
-    transition: all .2s;
+    background: transparent; border: 1px solid rgba(79,195,247,0.3);
+    color: #6b8ab0; font-size: 11px; padding: 6px 12px; border-radius: 8px;
+    cursor: pointer; letter-spacing: 1px; transition: all .2s;
   }
-  .action-btn:hover {
-    border-color: rgba(127,224,255,0.7);
-    color: #7fe0ff;
-  }
-  .action-btn.danger:hover {
-    border-color: rgba(255,90,90,0.6);
-    color: #ff8a8a;
-  }
-  .action-btn.install {
-    border-color: rgba(80,255,180,0.5);
-    color: #7ff0c0;
-    background: rgba(24,58,48,0.4);
-    font-weight: 700;
-    display: none;
-  }
-  .action-btn.install.show { display: inline-block; }
+  .action-btn:hover { border-color: rgba(127,224,255,0.7); color: #7fe0ff; }
+  .action-btn.danger:hover { border-color: rgba(255,90,90,0.6); color: #ff8a8a; }
+  .action-btn.active-toggle { border-color: rgba(127,224,255,0.8); color: #7fe0ff; }
 
-  .diag {
-    margin-top: 10px;
-    text-align: center;
-    font-size: 10.5px;
-    letter-spacing: 1px;
-    color: #4a5a75;
-    min-height: 16px;
-    line-height: 1.5;
-  }
-  .diag.ok   { color: #2bd67b; }
+  .diag { margin-top: 10px; text-align: center; font-size: 10.5px; letter-spacing: 1px; color: #4a5a75; min-height: 16px; }
+  .diag.ok { color: #2bd67b; }
   .diag.warn { color: #ffb84d; }
-  .diag.err  { color: #ff6b6b; }
+  .diag.err { color: #ff6b6b; }
 </style>
 </head>
 <body>
@@ -485,6 +554,7 @@
   <h1>СИСТЕМА</h1>
   <div class="subtitle">Дневное задание</div>
   <div class="date" id="dateLabel"></div>
+  <div class="rest-banner" id="restBanner">🌙 День восстановления активен — серия дней сохранена</div>
 
   <div class="player">
     <div class="player-top">
@@ -497,12 +567,28 @@
         <div class="rank-badge" id="rankBadge">E</div>
       </div>
     </div>
+    <div class="hunter-meta">
+      <div class="meta-pill">
+        <span>Статус</span>
+        <strong id="hunterTitleValue">Пробуждённый</strong>
+      </div>
+      <div class="meta-pill power">
+        <span>Общая мощь</span>
+        <strong id="powerValue">40</strong>
+      </div>
+    </div>
     <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
     <div class="xp-text">
       <span id="xpText">0 / 100 XP</span>
       <span id="xpTotal">Всего: 0 XP</span>
     </div>
   </div>
+
+  <div class="section-title">— Лента 7 дней —</div>
+  <div class="week-strip" id="weekStrip"></div>
+
+  <div class="section-title">— Статусы и достижения —</div>
+  <div class="badges-wrap" id="badgesWrap"></div>
 
   <div class="section-title">— Характеристики —</div>
   <div class="stat-points-banner" id="statPointsBanner">
@@ -515,8 +601,8 @@
       <div class="stat-foot">
         <span class="stat-val" id="stat-str">10</span>
         <div class="stat-ctrl">
-          <button class="sbtn minus" data-stat="str" data-dir="-1" aria-label="Уменьшить силу">−</button>
-          <button class="sbtn plus" data-stat="str" data-dir="1" aria-label="Увеличить силу">+</button>
+          <button class="sbtn minus" data-stat="str" data-dir="-1">−</button>
+          <button class="sbtn plus" data-stat="str" data-dir="1">+</button>
         </div>
       </div>
     </div>
@@ -525,8 +611,8 @@
       <div class="stat-foot">
         <span class="stat-val" id="stat-end">10</span>
         <div class="stat-ctrl">
-          <button class="sbtn minus" data-stat="end" data-dir="-1" aria-label="Уменьшить выносливость">−</button>
-          <button class="sbtn plus" data-stat="end" data-dir="1" aria-label="Увеличить выносливость">+</button>
+          <button class="sbtn minus" data-stat="end" data-dir="-1">−</button>
+          <button class="sbtn plus" data-stat="end" data-dir="1">+</button>
         </div>
       </div>
     </div>
@@ -535,8 +621,8 @@
       <div class="stat-foot">
         <span class="stat-val" id="stat-agi">10</span>
         <div class="stat-ctrl">
-          <button class="sbtn minus" data-stat="agi" data-dir="-1" aria-label="Уменьшить ловкость">−</button>
-          <button class="sbtn plus" data-stat="agi" data-dir="1" aria-label="Увеличить ловкость">+</button>
+          <button class="sbtn minus" data-stat="agi" data-dir="-1">−</button>
+          <button class="sbtn plus" data-stat="agi" data-dir="1">+</button>
         </div>
       </div>
     </div>
@@ -545,29 +631,59 @@
       <div class="stat-foot">
         <span class="stat-val" id="stat-int">10</span>
         <div class="stat-ctrl">
-          <button class="sbtn minus" data-stat="int" data-dir="-1" aria-label="Уменьшить интеллект">−</button>
-          <button class="sbtn plus" data-stat="int" data-dir="1" aria-label="Увеличить интеллект">+</button>
+          <button class="sbtn minus" data-stat="int" data-dir="-1">−</button>
+          <button class="sbtn plus" data-stat="int" data-dir="1">+</button>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="section-title">— Задания на сегодня —</div>
-  <div id="questList"></div>
+  <div class="section-title">— Основные задания —</div>
+  <div id="mainQuestList"></div>
+
+  <div class="complete-msg" id="completeMsg">ДНЕВНОЕ ЗАДАНИЕ ВЫПОЛНЕНО</div>
+  <div class="daily-bonus-wrap" id="dailyBonusWrap"></div>
+
+  <div class="section-title">— Особая миссия —</div>
+  <div class="mission-tabs" id="missionTabs"></div>
+  <div id="missionCardWrap"></div>
+
+  <div class="section-title">— Настройки —</div>
+  <div class="actions">
+    <button class="action-btn" id="settingsToggleBtn">⚙ Настройки цели и отдыха</button>
+  </div>
+  <div class="settings-panel" id="settingsPanel">
+    <div class="settings-row">
+      <span>Отжимания (повт.)</span>
+      <input type="number" id="setPushups" min="10" max="1000" step="5" value="100">
+    </div>
+    <div class="settings-row">
+      <span>Приседания (повт.)</span>
+      <input type="number" id="setSquats" min="10" max="1000" step="5" value="100">
+    </div>
+    <div class="settings-row">
+      <span>Пресс (повт.)</span>
+      <input type="number" id="setAbs" min="10" max="1000" step="5" value="100">
+    </div>
+    <div class="settings-row">
+      <span>Учёба (минут)</span>
+      <input type="number" id="setStudy" min="15" max="720" step="15" value="180">
+    </div>
+    <button class="settings-btn" id="saveGoalsBtn">Сохранить ежедневные цели</button>
+    <button class="settings-btn" id="restDayBtn">🌙 Сделать сегодня днём восстановления</button>
+    <div class="settings-note">
+      День восстановления сохраняет серию и не требует закрывать основные задания. После смены целей XP за сегодня пересчитается автоматически.
+    </div>
+  </div>
 
   <div class="streak-row">
     <span class="label">🔥 Серия дней</span>
     <span class="value" id="streakValue">0</span>
   </div>
 
-  <div class="complete-msg" id="completeMsg">ДНЕВНОЕ ЗАДАНИЕ ВЫПОЛНЕНО</div>
-
-  <div class="footer-note">
-    «Если не выполнить задание — ты будешь наказан».
-  </div>
+  <div class="footer-note">«Если не выполнить задание — ты будешь наказан».</div>
 
   <div class="actions">
-    <button class="action-btn install" id="installBtn">⬇ Установить приложение</button>
     <button class="action-btn" id="exportBtn">💾 Бэкап</button>
     <button class="action-btn" id="importBtn">📂 Загрузить</button>
     <button class="action-btn danger" id="resetBtn">Сбросить</button>
@@ -576,40 +692,66 @@
   <div class="diag" id="diag">…</div>
 </div>
 
-<div class="levelup-flash" id="levelupFlash">УРОВЕНЬ ПОВЫШЕН</div>
+<div class="toast-flash" id="toastFlash">УРОВЕНЬ ПОВЫШЕН</div>
 
 <script>
-const TASKS = [
-  { id: 'pushups', icon: '💪', name: '100 отжиманий', unit: '',     target: 100, step: 5,  xp: 25, stat: 'Сила' },
-  { id: 'squats',  icon: '🦵', name: '100 приседаний', unit: '',    target: 100, step: 5,  xp: 25, stat: 'Выносливость' },
-  { id: 'abs',     icon: '🔥', name: '100 на пресс',   unit: '',    target: 100, step: 5,  xp: 25, stat: 'Ловкость' },
-  { id: 'study',   icon: '📚', name: '3 часа учёбы',   unit: ' мин', target: 180, step: 15, xp: 25, stat: 'Интеллект' },
-];
-
-const STORAGE_KEY = 'sl_quest_tracker_v3';
-const LEGACY_KEY = 'sl_quest_tracker_v2';
+const STORAGE_KEY = 'sl_quest_tracker_v6';
+const LEGACY_KEYS = ['sl_quest_tracker_v5', 'sl_quest_tracker_v4', 'sl_quest_tracker_v3', 'sl_quest_tracker_v2'];
 const XP_PER_LEVEL = 100;
 const BASE_STAT = 10;
 const POINTS_PER_LEVEL = 3;
+const DAILY_BONUS_XP = 20;
 
-function todayStr() {
+const DEFAULT_TARGETS = { pushups: 100, squats: 100, abs: 100, study: 180 };
+
+const SPECIAL_MISSIONS = [
+  {
+    id: 'legs', icon: '🦵', name: 'День ног', xp: 60,
+    rewards: { str: 1, end: 1, agi: 1 },
+    rewardText: '+60 XP · +1 Сила · +1 Вын. · +1 Ловк.',
+    tasks: [
+      { name: 'Болгарские выпады', detail: '17–20 кг в каждой руке', target: 1, step: 1, unit: '' },
+      { name: 'Ягодичный мостик', detail: '100–120 кг', target: 1, step: 1, unit: '' },
+      { name: 'Ласточка', detail: '30 кг', target: 1, step: 1, unit: '' },
+    ]
+  },
+  {
+    id: 'arms_back', icon: '💪', name: 'День рук и спины', xp: 60,
+    rewards: { str: 2, end: 1 },
+    rewardText: '+60 XP · +2 Сила · +1 Вын.',
+    tasks: [
+      { name: 'Подтягивания', detail: 'максимум / подходы', target: 1, step: 1, unit: '' },
+      { name: 'Гантели на бицепс', detail: '12–15 кг', target: 1, step: 1, unit: '' },
+      { name: 'Разведение на дельту', detail: '8 кг в каждой руке', target: 1, step: 1, unit: '' },
+    ]
+  },
+  {
+    id: 'run5k', icon: '🏃', name: '5 км бег', xp: 50,
+    rewards: { end: 2, agi: 1 },
+    rewardText: '+50 XP · +2 Вын. · +1 Ловк.',
+    tasks: [
+      { name: 'Бег 5 км', detail: 'отмечай по 1 км', target: 5, step: 1, unit: ' км' },
+    ]
+  },
+];
+
+function todayStr(offsetDays = 0) {
   const d = new Date();
+  if (offsetDays) d.setDate(d.getDate() + offsetDays);
   return d.getFullYear() + '-' +
     String(d.getMonth() + 1).padStart(2, '0') + '-' +
     String(d.getDate()).padStart(2, '0');
 }
-function yesterdayStr() {
-  const d = new Date();
-  d.setDate(d.getDate() - 1);
-  return d.getFullYear() + '-' +
-    String(d.getMonth() + 1).padStart(2, '0') + '-' +
-    String(d.getDate()).padStart(2, '0');
-}
+function yesterdayStr() { return todayStr(-1); }
 
 function defaultStats() {
   return { str: BASE_STAT, end: BASE_STAT, agi: BASE_STAT, int: BASE_STAT };
 }
-
+function defaultSpecialProgress() {
+  const p = {};
+  SPECIAL_MISSIONS.forEach(m => { p[m.id] = m.tasks.map(() => 0); });
+  return p;
+}
 function defaultState() {
   return {
     totalXP: 0,
@@ -620,6 +762,17 @@ function defaultState() {
     lastCompleteDate: null,
     date: todayStr(),
     progress: {},
+    settings: { targets: { ...DEFAULT_TARGETS } },
+    restDate: null,
+    bonusClaimedDate: null,
+    bonusCount: 0,
+    history: {},
+    special: {
+      activeId: 'legs',
+      progress: defaultSpecialProgress(),
+      rewarded: false,
+      counts: { legs: 0, arms_back: 0, run5k: 0 }
+    },
     _ts: 0
   };
 }
@@ -640,10 +793,46 @@ function normalizeState(s) {
     lastCompleteDate: s.lastCompleteDate || null,
     date: s.date || todayStr(),
     progress: (s.progress && typeof s.progress === 'object') ? s.progress : {},
+    settings: {
+      targets: {
+        pushups: (s.settings && s.settings.targets && typeof s.settings.targets.pushups === 'number') ? s.settings.targets.pushups : DEFAULT_TARGETS.pushups,
+        squats:  (s.settings && s.settings.targets && typeof s.settings.targets.squats === 'number')  ? s.settings.targets.squats  : DEFAULT_TARGETS.squats,
+        abs:     (s.settings && s.settings.targets && typeof s.settings.targets.abs === 'number')     ? s.settings.targets.abs     : DEFAULT_TARGETS.abs,
+        study:   (s.settings && s.settings.targets && typeof s.settings.targets.study === 'number')   ? s.settings.targets.study   : DEFAULT_TARGETS.study
+      }
+    },
+    restDate: s.restDate || null,
+    bonusClaimedDate: s.bonusClaimedDate || null,
+    bonusCount: typeof s.bonusCount === 'number' ? s.bonusCount : 0,
+    history: (s.history && typeof s.history === 'object') ? s.history : {},
+    special: {
+      activeId: (s.special && s.special.activeId) ? s.special.activeId : 'legs',
+      progress: defaultSpecialProgress(),
+      rewarded: !!(s.special && s.special.rewarded),
+      counts: {
+        legs: (s.special && s.special.counts && typeof s.special.counts.legs === 'number') ? s.special.counts.legs : 0,
+        arms_back: (s.special && s.special.counts && typeof s.special.counts.arms_back === 'number') ? s.special.counts.arms_back : 0,
+        run5k: (s.special && s.special.counts && typeof s.special.counts.run5k === 'number') ? s.special.counts.run5k : 0
+      }
+    },
     _ts: typeof s._ts === 'number' ? s._ts : 0
   };
 
-  // Миграция со старой версии: начисляем очки за уже достигнутые уровни
+  // Очищаем старые задания характеристик, если мигрировали
+  ['q_str', 'q_end', 'q_agi', 'q_int'].forEach(k => delete out.progress[k]);
+
+  if (s.special && s.special.progress && typeof s.special.progress === 'object') {
+    SPECIAL_MISSIONS.forEach(m => {
+      const arr = s.special.progress[m.id];
+      if (Array.isArray(arr)) {
+        out.special.progress[m.id] = m.tasks.map((t, i) => {
+          const v = Number(arr[i]) || 0;
+          return Math.max(0, Math.min(t.target, v));
+        });
+      }
+    });
+  }
+
   if (typeof s.highestLevel !== 'number') {
     const curLvl = Math.floor(out.totalXP / XP_PER_LEVEL) + 1;
     out.highestLevel = curLvl;
@@ -651,8 +840,27 @@ function normalizeState(s) {
   }
   if (out.highestLevel < 1) out.highestLevel = 1;
 
-  if (out.date !== todayStr()) { out.date = todayStr(); out.progress = {}; }
-  if (out.lastCompleteDate && out.lastCompleteDate !== todayStr() && out.lastCompleteDate !== yesterdayStr()) {
+  if (out.date !== todayStr()) {
+    out.date = todayStr();
+    out.progress = {};
+    out.special.progress = defaultSpecialProgress();
+    out.special.rewarded = false;
+  }
+
+  // Восстановим историю из старых дат, если её нет
+  if (out.lastCompleteDate && !out.history[out.lastCompleteDate]) {
+    out.history[out.lastCompleteDate] = 'done';
+  }
+  if (out.restDate && !out.history[out.restDate]) {
+    out.history[out.restDate] = 'rest';
+  }
+
+  const streakAlive =
+    out.lastCompleteDate === todayStr() ||
+    out.lastCompleteDate === yesterdayStr() ||
+    out.restDate === todayStr() ||
+    out.restDate === yesterdayStr();
+  if (out.lastCompleteDate && !streakAlive) {
     out.streak = 0;
   }
   return out;
@@ -660,8 +868,12 @@ function normalizeState(s) {
 
 function readLS() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
-    return raw ? JSON.parse(raw) : null;
+    const keys = [STORAGE_KEY, ...LEGACY_KEYS];
+    for (const k of keys) {
+      const raw = localStorage.getItem(k);
+      if (raw) return JSON.parse(raw);
+    }
+    return null;
   } catch (e) { return null; }
 }
 function readHash() {
@@ -696,11 +908,31 @@ function save() {
 
 let state = normalizeState(loadAny() || defaultState());
 
+function getMainTasks() {
+  const t = state.settings.targets;
+  return [
+    { id: 'pushups', icon: '💪', name: t.pushups + ' отжиманий', unit: '',     target: t.pushups, step: 5,  xp: 25, stat: 'Сила' },
+    { id: 'squats',  icon: '🦵', name: t.squats + ' приседаний', unit: '',    target: t.squats,  step: 5,  xp: 25, stat: 'Выносливость' },
+    { id: 'abs',     icon: '🔥', name: t.abs + ' на пресс',      unit: '',    target: t.abs,     step: 5,  xp: 25, stat: 'Ловкость' },
+    { id: 'study',   icon: '📚', name: Math.round(t.study / 60 * 10) / 10 + ' ч учёбы', unit: ' мин', target: t.study, step: 15, xp: 25, stat: 'Интеллект' },
+  ];
+}
+
 function xpForTask(t) {
   const p = Math.min(Number(state.progress[t.id]) || 0, t.target);
   return Math.floor(p / t.target * t.xp);
 }
-function computeTodayXP() { return TASKS.reduce((s, t) => s + xpForTask(t), 0); }
+function computeTodayXP() {
+  return getMainTasks().reduce((s, t) => s + xpForTask(t), 0);
+}
+function getActiveMission() {
+  return SPECIAL_MISSIONS.find(m => m.id === state.special.activeId) || SPECIAL_MISSIONS[0];
+}
+function totalPower() {
+  const s = state.stats;
+  return s.str + s.end + s.agi + s.int;
+}
+
 function levelInfo() {
   const level = Math.floor(state.totalXP / XP_PER_LEVEL) + 1;
   return { level, inLevel: state.totalXP % XP_PER_LEVEL };
@@ -711,14 +943,64 @@ function rankOf(level) {
   if (level <= 15) return 'C';
   if (level <= 20) return 'B';
   if (level <= 30) return 'A';
-  return 'S';
+  if (level <= 40) return 'S';
+  if (level <= 55) return 'SS';
+  return 'МОНАРХ';
+}
+function hunterTitle(level, stats) {
+  if (level >= 50) return 'Теневой Монарх';
+  if (level >= 35) return 'Монарх';
+  if (level >= 25) return 'Национальный охотник';
+  if (level >= 20) return 'S-класс охотник';
+  if (level >= 15) return 'Элитный охотник';
+
+  const entries = [
+    ['str', stats.str, 'Боец', 'Берсерк', 'Разрушитель'],
+    ['end', stats.end, 'Страж', 'Титан', 'Бастион'],
+    ['agi', stats.agi, 'Ассасин', 'Призрак', 'Тень'],
+    ['int', stats.int, 'Тактик', 'Архимаг', 'Гений Системы']
+  ];
+  let best = entries[0];
+  for (const e of entries) if (e[1] > best[1]) best = e;
+
+  if (best[1] >= 30) return best[4];
+  if (best[1] >= 20) return best[3];
+  if (best[1] >= 13) return best[2];
+  if (level >= 3) return 'Новичок-охотник';
+  return 'Пробуждённый';
 }
 
-const questList = document.getElementById('questList');
+function getStatuses() {
+  const { level } = levelInfo();
+  const s = state.stats;
+  const minStat = Math.min(s.str, s.end, s.agi, s.int);
+  const sc = state.special.counts;
+  return [
+    { id: 'lvl2',     icon: '✨', name: 'Пробуждённый',         ok: level >= 2 },
+    { id: 'streak3',  icon: '🔥', name: 'Воля охотника',        ok: state.streak >= 3 },
+    { id: 'streak7',  icon: '⚡', name: 'Несгибаемый',          ok: state.streak >= 7 },
+    { id: 'str20',    icon: '💪', name: 'Мастер силы',          ok: s.str >= 20 },
+    { id: 'end20',    icon: '🛡️', name: 'Стальная выносливость', ok: s.end >= 20 },
+    { id: 'agi20',    icon: '🌪️', name: 'Теневая ловкость',     ok: s.agi >= 20 },
+    { id: 'int20',    icon: '🧠', name: 'Гений разума',         ok: s.int >= 20 },
+    { id: 'bonus5',   icon: '🎁', name: 'Собиратель наград',    ok: state.bonusCount >= 5 },
+    { id: 'rankC',    icon: '🏅', name: 'Охотник C',            ok: level >= 11 },
+    { id: 'rankB',    icon: '🎖️', name: 'Охотник B',            ok: level >= 16 },
+    { id: 'rankA',    icon: '👑', name: 'Охотник A',            ok: level >= 21 },
+    { id: 'rankS',    icon: '💎', name: 'Охотник S',            ok: level >= 31 },
+    { id: 'legs',     icon: '🦵', name: 'Атлант ног',           ok: sc.legs >= 1 },
+    { id: 'arms',     icon: '💪', name: 'Железный хват',        ok: sc.arms_back >= 1 },
+    { id: 'run5k',    icon: '🏃', name: 'Бегун 5K',             ok: sc.run5k >= 1 },
+    { id: 'rest',     icon: '🌙', name: 'Воин восстановления',  ok: !!state.restDate },
+    { id: 'monarch',  icon: '👁️', name: 'Монарх стихий',        ok: minStat >= 30 }
+  ];
+}
+
+const mainQuestList = document.getElementById('mainQuestList');
 const questEls = {};
 
-function buildQuests() {
-  TASKS.forEach(t => {
+function buildMainQuests() {
+  getMainTasks().forEach(t => {
     const el = document.createElement('div');
     el.className = 'quest';
     el.dataset.id = t.id;
@@ -736,43 +1018,67 @@ function buildQuests() {
         </div>
       </div>
       <div class="btn-col">
-        <button class="step-btn plus" type="button" aria-label="Добавить">+</button>
-        <button class="step-btn minus" type="button" aria-label="Отменить">−</button>
+        <button class="step-btn plus" type="button">+</button>
+        <button class="step-btn minus" type="button">−</button>
       </div>
     `;
     const plusBtn = el.querySelector('.step-btn.plus');
     const minusBtn = el.querySelector('.step-btn.minus');
-    plusBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); flashBtn(plusBtn); changeProgress(t, +1); });
-    minusBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); flashBtn(minusBtn); changeProgress(t, -1); });
-    questList.appendChild(el);
+    plusBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      haptic();
+      const prevXP = computeTodayXP();
+      changeProgress(t, +1);
+      const delta = computeTodayXP() - prevXP;
+      spawnFloat(plusBtn, delta > 0 ? '+' + delta + ' XP' : '+' + t.step, '');
+    });
+    minusBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      haptic();
+      const prevXP = computeTodayXP();
+      changeProgress(t, -1);
+      const delta = computeTodayXP() - prevXP;
+      spawnFloat(minusBtn, delta < 0 ? delta + ' XP' : '−' + t.step, 'minus');
+    });
+    mainQuestList.appendChild(el);
     questEls[t.id] = el;
   });
 }
 
-function flashBtn(btn) {
-  btn.classList.remove('just-clicked');
-  void btn.offsetWidth;
-  btn.classList.add('just-clicked');
-  setTimeout(() => btn.classList.remove('just-clicked'), 300);
+function haptic() {
+  try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+}
+
+function spawnFloat(el, text, cls) {
+  try {
+    const rect = el.getBoundingClientRect();
+    const pop = document.createElement('div');
+    pop.className = 'float-pop' + (cls ? ' ' + cls : '');
+    pop.textContent = text;
+    pop.style.left = (rect.left + rect.width / 2) + 'px';
+    pop.style.top = (rect.top - 4) + 'px';
+    document.body.appendChild(pop);
+    setTimeout(() => pop.remove(), 900);
+  } catch (e) {}
 }
 
 function changeProgress(t, dir) {
   try {
     const prevLevel = levelInfo().level;
     const prevXP = computeTodayXP();
+
     let cur = Number(state.progress[t.id]) || 0;
     cur += dir * t.step;
     if (cur < 0) cur = 0;
     if (cur > t.target) cur = t.target;
     state.progress[t.id] = cur;
+
     state.totalXP += (computeTodayXP() - prevXP);
     if (state.totalXP < 0) state.totalXP = 0;
     checkDayComplete();
 
-    // Начисление очков характеристик за новый уровень
     const newLevel = levelInfo().level;
-    let leveledUp = false;
-    let gainedPoints = 0;
+    let leveledUp = false, gainedPoints = 0;
     if (newLevel > state.highestLevel) {
       gainedPoints = (newLevel - state.highestLevel) * POINTS_PER_LEVEL;
       state.highestLevel = newLevel;
@@ -784,7 +1090,7 @@ function changeProgress(t, dir) {
     save();
 
     if (leveledUp) {
-      showLevelUp(newLevel, gainedPoints);
+      showToast('УРОВЕНЬ ' + newLevel + '!<br><span style="font-size:12px;">+' + gainedPoints + ' очк. характеристик</span>');
     }
   } catch (err) {
     console.error(err);
@@ -803,29 +1109,244 @@ function allocateStat(statKey, dir) {
       state.stats[statKey] -= 1;
       state.statPoints += 1;
     }
+    haptic();
     render();
     save();
   } catch (err) {
     console.error(err);
-    setDiag('Ошибка распределения: ' + err.message, 'err');
+    setDiag('Ошибка: ' + err.message, 'err');
   }
 }
 
 function checkDayComplete() {
-  const allDone = TASKS.every(t => (Number(state.progress[t.id]) || 0) >= t.target);
-  if (allDone && state.lastCompleteDate !== todayStr()) {
+  const mainTasks = getMainTasks();
+  const allMainDone = mainTasks.every(t => (Number(state.progress[t.id]) || 0) >= t.target);
+  if (allMainDone && state.lastCompleteDate !== todayStr()) {
     state.streak += 1;
     state.lastCompleteDate = todayStr();
+    state.history[todayStr()] = 'done';
   }
 }
 
-let levelUpTimer = null;
-function showLevelUp(level, pts) {
-  const flash = document.getElementById('levelupFlash');
-  flash.innerHTML = 'УРОВЕНЬ ' + level + '!<br><span style="font-size:13px;font-weight:700;">+' + pts + ' очка характеристик</span>';
+function claimDailyBonus() {
+  try {
+    if (state.bonusClaimedDate === todayStr()) return;
+    state.bonusClaimedDate = todayStr();
+    state.bonusCount += 1;
+    state.totalXP += DAILY_BONUS_XP;
+    state.history[todayStr()] = 'done';
+
+    const newLevel = levelInfo().level;
+    let leveledUp = false, gainedPoints = 0;
+    if (newLevel > state.highestLevel) {
+      gainedPoints = (newLevel - state.highestLevel) * POINTS_PER_LEVEL;
+      state.highestLevel = newLevel;
+      state.statPoints += gainedPoints;
+      leveledUp = true;
+    }
+
+    haptic();
+    render();
+    save();
+    showToast('🎁 НАГРАДА ПОЛУЧЕНА<br><span style="font-size:12px;">+' + DAILY_BONUS_XP + ' XP' + (leveledUp ? ' · Уровень ' + newLevel : '') + '</span>');
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+/* ===== Особые миссии ===== */
+function changeSpecialTask(missionId, taskIdx, dir, btnEl) {
+  try {
+    const mission = SPECIAL_MISSIONS.find(m => m.id === missionId);
+    if (!mission) return;
+    const task = mission.tasks[taskIdx];
+    const arr = state.special.progress[missionId] || mission.tasks.map(() => 0);
+    let cur = Number(arr[taskIdx]) || 0;
+    const prevAllDone = arr.every((v, i) => v >= mission.tasks[i].target);
+
+    cur += dir * task.step;
+    if (cur < 0) cur = 0;
+    if (cur > task.target) cur = task.target;
+    arr[taskIdx] = cur;
+    state.special.progress[missionId] = arr;
+
+    if (btnEl) spawnFloat(btnEl, dir > 0 ? '+' + task.step + (task.unit || '') : '−' + task.step + (task.unit || ''), dir > 0 ? 'gold' : 'minus');
+
+    const nowAllDone = arr.every((v, i) => v >= mission.tasks[i].target);
+
+    if (state.special.activeId === missionId) {
+      if (!prevAllDone && nowAllDone) {
+        state.special.rewarded = true;
+        state.totalXP += mission.xp;
+        Object.keys(mission.rewards).forEach(k => {
+          state.stats[k] = (state.stats[k] || BASE_STAT) + mission.rewards[k];
+        });
+        state.special.counts[missionId] = (state.special.counts[missionId] || 0) + 1;
+
+        const newLevel = levelInfo().level;
+        let leveledUp = false, gainedPoints = 0;
+        if (newLevel > state.highestLevel) {
+          gainedPoints = (newLevel - state.highestLevel) * POINTS_PER_LEVEL;
+          state.highestLevel = newLevel;
+          state.statPoints += gainedPoints;
+          leveledUp = true;
+        }
+        render(); save();
+        showToast('ОСОБАЯ МИССИЯ ВЫПОЛНЕНА!<br><span style="font-size:12px;">+' + mission.xp + ' XP' + (leveledUp ? ' · Уровень ' + newLevel : '') + '</span>');
+        return;
+      }
+      if (prevAllDone && !nowAllDone && state.special.rewarded) {
+        state.special.rewarded = false;
+        state.totalXP = Math.max(0, state.totalXP - mission.xp);
+        Object.keys(mission.rewards).forEach(k => {
+          state.stats[k] = Math.max(BASE_STAT, (state.stats[k] || BASE_STAT) - mission.rewards[k]);
+        });
+        state.special.counts[missionId] = Math.max(0, (state.special.counts[missionId] || 0) - 1);
+      }
+    }
+
+    render();
+    save();
+  } catch (err) {
+    console.error(err);
+    setDiag('Ошибка миссии: ' + err.message, 'err');
+  }
+}
+
+function renderSpecialMissions() {
+  const tabsEl = document.getElementById('missionTabs');
+  const cardWrap = document.getElementById('missionCardWrap');
+  tabsEl.innerHTML = '';
+
+  SPECIAL_MISSIONS.forEach(m => {
+    const arr = state.special.progress[m.id] || m.tasks.map(() => 0);
+    const isDone = arr.every((v, i) => v >= m.tasks[i].target);
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.className = 'mission-tab' + (state.special.activeId === m.id ? ' active' : '') + (isDone ? ' done-tab' : '');
+    tab.innerHTML = `<span class="m-icon">${m.icon}</span>${m.name}`;
+    tab.addEventListener('click', () => {
+      state.special.activeId = m.id;
+      haptic();
+      render();
+      save();
+    });
+    tabsEl.appendChild(tab);
+  });
+
+  const m = getActiveMission();
+  const arr = state.special.progress[m.id] || m.tasks.map(() => 0);
+  const allDone = arr.every((v, i) => v >= m.tasks[i].target);
+
+  cardWrap.innerHTML = '';
+  const card = document.createElement('div');
+  card.className = 'mission-card';
+  card.innerHTML = `
+    <div class="mission-head">
+      <div class="mission-title">${m.icon} ${m.name}</div>
+      <div class="mission-reward">${m.rewardText}</div>
+    </div>
+  `;
+
+  m.tasks.forEach((task, idx) => {
+    const val = Number(arr[idx]) || 0;
+    const done = val >= task.target;
+    const row = document.createElement('div');
+    row.className = 'mission-ex' + (done ? ' done' : '');
+    row.innerHTML = `
+      <div class="mission-ex-info">
+        <div class="mission-ex-name">${task.name}</div>
+        <div class="mission-ex-detail">${task.detail}</div>
+      </div>
+      <div class="mission-ex-ctrl">
+        ${task.target > 1 ? `<span class="mission-ex-prog">${val} / ${task.target}${task.unit}</span>` : ''}
+        <button class="m-btn minus" type="button">−</button>
+        <button class="m-btn plus" type="button">${done ? '✓' : '+'}</button>
+      </div>
+    `;
+    const plusBtn = row.querySelector('.m-btn.plus');
+    const minusBtn = row.querySelector('.m-btn.minus');
+    plusBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      haptic();
+      if (val < task.target) changeSpecialTask(m.id, idx, +1, plusBtn);
+    });
+    minusBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      haptic();
+      if (val > 0) changeSpecialTask(m.id, idx, -1, minusBtn);
+    });
+    card.appendChild(row);
+  });
+
+  if (allDone) {
+    const doneBanner = document.createElement('div');
+    doneBanner.style.cssText = 'margin-top:10px;text-align:center;font-size:11.5px;color:#7ff0c0;font-weight:700;letter-spacing:1px;';
+    doneBanner.textContent = '✓ Миссия выполнена и награда получена';
+    card.appendChild(doneBanner);
+  }
+
+  cardWrap.appendChild(card);
+}
+
+/* ===== Настройки ===== */
+function syncSettingsInputs() {
+  const t = state.settings.targets;
+  document.getElementById('setPushups').value = t.pushups;
+  document.getElementById('setSquats').value = t.squats;
+  document.getElementById('setAbs').value = t.abs;
+  document.getElementById('setStudy').value = t.study;
+}
+
+function saveGoalsFromInputs() {
+  const clamp = (v, min, max, fallback) => {
+    const n = Number(v);
+    if (!isFinite(n) || n < min) return fallback;
+    return Math.min(max, Math.round(n));
+  };
+  const prevTodayXP = computeTodayXP();
+  const t = state.settings.targets;
+
+  t.pushups = clamp(document.getElementById('setPushups').value, 10, 1000, t.pushups);
+  t.squats  = clamp(document.getElementById('setSquats').value, 10, 1000, t.squats);
+  t.abs     = clamp(document.getElementById('setAbs').value, 10, 1000, t.abs);
+  t.study   = clamp(document.getElementById('setStudy').value, 15, 720, t.study);
+
+  ['pushups', 'squats', 'abs', 'study'].forEach(id => {
+    if (state.progress[id] > t[id]) state.progress[id] = t[id];
+  });
+
+  const newTodayXP = computeTodayXP();
+  state.totalXP += (newTodayXP - prevTodayXP);
+  if (state.totalXP < 0) state.totalXP = 0;
+
+  checkDayComplete();
+  render();
+  save();
+  showToast('ЦЕЛИ СОХРАНЕНЫ');
+}
+
+function toggleRestDay() {
+  if (state.restDate === todayStr()) {
+    state.restDate = null;
+    if (state.history[todayStr()] === 'rest') delete state.history[todayStr()];
+    showToast('ДЕНЬ ВОССТАНОВЛЕНИЯ ОТМЕНЁН');
+  } else {
+    state.restDate = todayStr();
+    if (state.history[todayStr()] !== 'done') state.history[todayStr()] = 'rest';
+    showToast('🌙 ДЕНЬ ВОССТАНОВЛЕНИЯ<br><span style="font-size:12px;">Серия сохранена</span>');
+  }
+  render();
+  save();
+}
+
+let toastTimer = null;
+function showToast(html) {
+  const flash = document.getElementById('toastFlash');
+  flash.innerHTML = html;
   flash.classList.add('show');
-  clearTimeout(levelUpTimer);
-  levelUpTimer = setTimeout(() => flash.classList.remove('show'), 2000);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => flash.classList.remove('show'), 2100);
 }
 
 function setDiag(text, cls) {
@@ -837,9 +1358,83 @@ function updateDiag() {
   if (location.protocol === 'https:' || location.protocol === 'http:') {
     setDiag('✓ Сохранение работает', 'ok');
   } else if (location.protocol === 'file:') {
-    setDiag('💾 Открыто локально — сохранение через адрес', 'warn');
+    setDiag('💾 Локальный режим — сохранение через адрес', 'warn');
+  }
+}
+
+function renderWeekStrip() {
+  const wrap = document.getElementById('weekStrip');
+  wrap.innerHTML = '';
+  for (let offset = -6; offset <= 0; offset++) {
+    const ds = todayStr(offset);
+    const parts = ds.split('-');
+    const label = parts[2] + '.' + parts[1];
+    const status = state.history[ds];
+    const isToday = offset === 0;
+    const cell = document.createElement('div');
+    cell.className = 'day-cell' + (status === 'done' ? ' done' : status === 'rest' ? ' rest' : '') + (isToday ? ' today' : '');
+    cell.innerHTML = `
+      <div class="day-ico">${status === 'done' ? '✓' : status === 'rest' ? '🌙' : '·'}</div>
+      <span>${label}</span>
+    `;
+    wrap.appendChild(cell);
+  }
+}
+
+function renderBadges() {
+  const wrap = document.getElementById('badgesWrap');
+  wrap.innerHTML = '';
+  getStatuses().forEach(b => {
+    const el = document.createElement('div');
+    el.className = 'badge-pill' + (b.ok ? ' unlocked' : '');
+    el.innerHTML = `<span class="b-icon">${b.icon}</span>${b.name}`;
+    wrap.appendChild(el);
+  });
+}
+
+function renderQuestsGroup() {
+  const tasks = getMainTasks();
+  tasks.forEach(t => {
+    const el = questEls[t.id];
+    if (!el) return;
+    const p = Math.min(Number(state.progress[t.id]) || 0, t.target);
+    const done = p >= t.target;
+    const earned = xpForTask(t);
+
+    el.querySelector('.quest-name').textContent = t.name;
+    el.querySelector('.quest-progress').textContent = p + ' / ' + t.target + t.unit;
+    el.querySelector('.quest-bar-fill').style.width = (p / t.target * 100) + '%';
+    el.querySelector('.quest-xp').textContent = '+' + earned + ' XP';
+    el.classList.toggle('done', done);
+
+    const hint = done ? 'выполнено ✓ · ' + t.stat : 'шаг +' + t.step + t.unit + ' · ' + t.stat;
+    el.querySelector('.quest-hint').textContent = hint;
+
+    el.querySelector('.step-btn.minus').disabled = p === 0;
+    el.querySelector('.step-btn.plus').disabled = done;
+  });
+}
+
+function renderDailyBonus(allMainDone) {
+  const wrap = document.getElementById('dailyBonusWrap');
+  wrap.innerHTML = '';
+  if (!allMainDone) {
+    wrap.classList.remove('show');
+    return;
+  }
+  wrap.classList.add('show');
+  if (state.bonusClaimedDate === todayStr()) {
+    const claimed = document.createElement('div');
+    claimed.className = 'bonus-claimed';
+    claimed.textContent = '✓ Дневная награда получена (+' + DAILY_BONUS_XP + ' XP)';
+    wrap.appendChild(claimed);
   } else {
-    setDiag('…', '');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'bonus-btn';
+    btn.textContent = '🎁 Забрать дневную награду (+' + DAILY_BONUS_XP + ' XP)';
+    btn.addEventListener('click', claimDailyBonus);
+    wrap.appendChild(btn);
   }
 }
 
@@ -848,12 +1443,23 @@ function render() {
     const { level, inLevel } = levelInfo();
     document.getElementById('levelValue').textContent = level;
     document.getElementById('rankBadge').textContent = rankOf(level);
+    document.getElementById('hunterTitleValue').textContent = hunterTitle(level, state.stats);
+    document.getElementById('powerValue').textContent = totalPower();
+
     document.getElementById('xpFill').style.width = (inLevel / XP_PER_LEVEL * 100) + '%';
     document.getElementById('xpText').textContent = inLevel + ' / ' + XP_PER_LEVEL + ' XP';
     document.getElementById('xpTotal').textContent = 'Всего: ' + state.totalXP + ' XP';
     document.getElementById('streakValue').textContent = state.streak;
 
-    // Характеристики
+    const isRest = state.restDate === todayStr();
+    document.getElementById('restBanner').classList.toggle('show', isRest);
+    const restBtn = document.getElementById('restDayBtn');
+    restBtn.textContent = isRest ? '☀ Отменить день восстановления' : '🌙 Сделать сегодня днём восстановления';
+    restBtn.classList.toggle('rest-active', isRest);
+
+    renderWeekStrip();
+    renderBadges();
+
     document.getElementById('statPointsValue').textContent = state.statPoints;
     document.getElementById('statPointsBanner').classList.toggle('has-points', state.statPoints > 0);
 
@@ -865,33 +1471,17 @@ function render() {
     document.querySelectorAll('.sbtn').forEach(btn => {
       const key = btn.dataset.stat;
       const dir = Number(btn.dataset.dir);
-      if (dir > 0) {
-        btn.disabled = state.statPoints <= 0;
-      } else {
-        btn.disabled = (state.stats[key] || BASE_STAT) <= BASE_STAT;
-      }
+      if (dir > 0) btn.disabled = state.statPoints <= 0;
+      else btn.disabled = (state.stats[key] || BASE_STAT) <= BASE_STAT;
     });
 
-    // Задания
-    TASKS.forEach(t => {
-      const el = questEls[t.id];
-      if (!el) return;
-      const p = Math.min(Number(state.progress[t.id]) || 0, t.target);
-      const done = p >= t.target;
-      const earned = xpForTask(t);
-      el.classList.toggle('done', done);
-      el.querySelector('.quest-progress').textContent = p + ' / ' + t.target + t.unit;
-      el.querySelector('.quest-bar-fill').style.width = (p / t.target * 100) + '%';
-      el.querySelector('.quest-xp').textContent = '+' + earned + ' XP';
-      el.querySelector('.quest-hint').textContent = done
-        ? 'выполнено ✓ · ' + t.stat
-        : 'шаг +' + t.step + t.unit + ' · ' + t.stat;
-      el.querySelector('.step-btn.minus').disabled = p === 0;
-      el.querySelector('.step-btn.plus').disabled = done;
-    });
+    renderQuestsGroup();
+    renderSpecialMissions();
 
-    const allDone = TASKS.every(t => (Number(state.progress[t.id]) || 0) >= t.target);
-    document.getElementById('completeMsg').classList.toggle('show', allDone);
+    const mainTasks = getMainTasks();
+    const allMainDone = mainTasks.every(t => (Number(state.progress[t.id]) || 0) >= t.target);
+    document.getElementById('completeMsg').classList.toggle('show', allMainDone);
+    renderDailyBonus(allMainDone);
 
     const d = new Date();
     const months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -902,15 +1492,22 @@ function render() {
   }
 }
 
-// Обработчики кнопок характеристик
 document.querySelectorAll('.sbtn').forEach(btn => {
   btn.addEventListener('click', (e) => {
     e.preventDefault();
-    const key = btn.dataset.stat;
-    const dir = Number(btn.dataset.dir);
-    allocateStat(key, dir);
+    allocateStat(btn.dataset.stat, Number(btn.dataset.dir));
   });
 });
+
+document.getElementById('settingsToggleBtn').addEventListener('click', () => {
+  const p = document.getElementById('settingsPanel');
+  p.classList.toggle('show');
+  document.getElementById('settingsToggleBtn').classList.toggle('active-toggle', p.classList.contains('show'));
+  if (p.classList.contains('show')) syncSettingsInputs();
+});
+
+document.getElementById('saveGoalsBtn').addEventListener('click', saveGoalsFromInputs);
+document.getElementById('restDayBtn').addEventListener('click', toggleRestDay);
 
 document.getElementById('exportBtn').addEventListener('click', () => {
   try {
@@ -932,7 +1529,7 @@ document.getElementById('fileInput').addEventListener('change', (e) => {
   reader.onload = () => {
     try {
       state = normalizeState(JSON.parse(reader.result));
-      save(); render();
+      save(); render(); syncSettingsInputs();
       setDiag('📂 Прогресс загружен', 'ok');
     } catch (err) { setDiag('Ошибка: ' + err.message, 'err'); }
   };
@@ -940,9 +1537,9 @@ document.getElementById('fileInput').addEventListener('change', (e) => {
   e.target.value = '';
 });
 document.getElementById('resetBtn').addEventListener('click', () => {
-  if (confirm('Сбросить весь прогресс, характеристики и уровень?')) {
+  if (confirm('Сбросить весь прогресс, статусы, настройки и характеристики?')) {
     state = defaultState();
-    save(); render();
+    save(); render(); syncSettingsInputs();
     setDiag('Сброшено', 'warn');
   }
 });
@@ -951,17 +1548,16 @@ window.addEventListener('hashchange', () => {
   const h = readHash();
   if (h) {
     const inc = normalizeState(h);
-    if ((inc._ts || 0) > (state._ts || 0)) { state = inc; render(); }
+    if ((inc._ts || 0) > (state._ts || 0)) { state = inc; render(); syncSettingsInputs(); }
   }
 });
 
-// ===== PWA: манифест через data URI =====
 (function injectManifest() {
   const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect fill='%2316213e' width='192' height='192' rx='40'/%3E%3Ctext x='96' y='132' font-size='110' text-anchor='middle' fill='%237fe0ff' font-family='sans-serif' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E";
   const manifest = {
     name: "Solo Leveling — Система",
     short_name: "SL Система",
-    description: "Дневные задания и характеристики в стиле Solo Leveling",
+    description: "Дневные задания, характеристики, статусы и особые миссии в стиле Solo Leveling",
     start_url: ".",
     scope: ".",
     display: "standalone",
@@ -980,33 +1576,8 @@ window.addEventListener('hashchange', () => {
   document.head.appendChild(link);
 })();
 
-// ===== PWA: установка =====
-let deferredPrompt = null;
-const installBtn = document.getElementById('installBtn');
-
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  installBtn.classList.add('show');
-});
-
-installBtn.addEventListener('click', async () => {
-  if (!deferredPrompt) return;
-  deferredPrompt.prompt();
-  const { outcome } = await deferredPrompt.userChoice;
-  if (outcome === 'accepted') {
-    installBtn.classList.remove('show');
-    setDiag('✓ Приложение установлено', 'ok');
-  }
-  deferredPrompt = null;
-});
-
-window.addEventListener('appinstalled', () => {
-  installBtn.classList.remove('show');
-  setDiag('✓ Приложение установлено', 'ok');
-});
-
-buildQuests();
+buildMainQuests();
+syncSettingsInputs();
 render();
 updateDiag();
 </script>
