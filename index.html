@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Solo Leveling — Система</title>
+
+<!-- PWA -->
+<meta name="theme-color" content="#16213e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Solo Leveling">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect fill='%2316213e' width='192' height='192' rx='40'/%3E%3Ctext x='96' y='132' font-size='110' text-anchor='middle' fill='%237fe0ff' font-family='sans-serif' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E">
+
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { overscroll-behavior: none; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: radial-gradient(circle at 50% 0%, #16213e 0%, #0a0e1a 65%);
+    color: #d8e4f0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px 12px;
+    padding-top: max(24px, env(safe-area-inset-top));
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+  .system-window {
+    width: 100%;
+    max-width: 560px;
+    background: rgba(12,20,40,0.88);
+    border: 1px solid rgba(79,195,247,0.45);
+    border-radius: 14px;
+    box-shadow: 0 0 34px rgba(79,195,247,0.22), inset 0 0 40px rgba(79,195,247,0.04);
+    padding: 22px 20px;
+    animation: fadeIn .6s ease;
+  }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(12px);} to {opacity:1; transform:none;} }
+
+  h1 {
+    margin: 0;
+    font-size: 21px;
+    letter-spacing: 7px;
+    text-align: center;
+    color: #7fe0ff;
+    text-shadow: 0 0 14px rgba(79,195,247,0.85);
+    font-weight: 700;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #5f7391;
+    margin-top: 5px;
+    text-transform: uppercase;
+  }
+  .date {
+    text-align: center;
+    font-size: 11px;
+    color: #4a5a75;
+    margin-top: 10px;
+    letter-spacing: 1px;
+  }
+
+  .player {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border: 1px solid rgba(79,195,247,0.25);
+    border-radius: 10px;
+    background: rgba(20,32,58,0.55);
+  }
+  .player-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .level-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #6b8ab0;
+    text-transform: uppercase;
+  }
+  .level-value {
+    font-size: 30px;
+    font-weight: 800;
+    color: #7fe0ff;
+    text-shadow: 0 0 16px rgba(79,195,247,0.7);
+    line-height: 1;
+  }
+  .rank-badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #7c4dff, #4fc3f7);
+    color: #08101c;
+    box-shadow: 0 0 18px rgba(124,77,255,0.6);
+  }
+  .xp-bar {
+    height: 10px;
+    background: #0d1a2e;
+    border: 1px solid rgba(79,195,247,0.3);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+  .xp-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2a6fd6, #7fe0ff);
+    box-shadow: 0 0 12px rgba(127,224,255,0.9);
+    transition: width .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .xp-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #6b8ab0;
+    margin-top: 5px;
+  }
+
+  .section-title {
+    margin: 22px 0 8px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #5f7391;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  /* === Характеристики === */
+  .stat-points-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(20,32,58,0.7);
+    border: 1px solid rgba(79,195,247,0.2);
+    font-size: 12.5px;
+    color: #9fb8d4;
+    margin-bottom: 10px;
+    transition: all .3s;
+  }
+  .stat-points-banner.has-points {
+    background: linear-gradient(135deg, rgba(124,77,255,0.22), rgba(79,195,247,0.18));
+    border-color: rgba(127,224,255,0.75);
+    box-shadow: 0 0 20px rgba(124,77,255,0.35);
+    color: #e2f4ff;
+    animation: pointsPulse 1.8s infinite;
+  }
+  @keyframes pointsPulse {
+    0%,100% { box-shadow: 0 0 14px rgba(124,77,255,0.25); }
+    50% { box-shadow: 0 0 26px rgba(127,224,255,0.55); }
+  }
+  .stat-points-value {
+    font-size: 18px;
+    font-weight: 900;
+    color: #7fe0ff;
+    text-shadow: 0 0 12px rgba(127,224,255,0.8);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .stat-card {
+    background: rgba(20,32,58,0.7);
+    border: 1px solid rgba(79,195,247,0.2);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .stat-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #b8cfe6;
+    letter-spacing: 0.5px;
+  }
+  .stat-icon { font-size: 17px; }
+  .stat-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .stat-val {
+    font-size: 22px;
+    font-weight: 800;
+    color: #7fe0ff;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 10px rgba(79,195,247,0.5);
+  }
+  .stat-ctrl {
+    display: flex;
+    gap: 5px;
+  }
+  .sbtn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid rgba(79,195,247,0.3);
+    background: rgba(13,26,46,0.8);
+    color: #7fe0ff;
+    font-size: 18px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    user-select: none;
+    touch-action: manipulation;
+    transition: all .15s;
+  }
+  .sbtn.plus {
+    border-color: rgba(80,255,180,0.55);
+    color: #7ff0c0;
+  }
+  .sbtn.plus:not(:disabled) {
+    box-shadow: 0 0 10px rgba(80,255,180,0.25);
+  }
+  .sbtn:active:not(:disabled) { transform: scale(0.9); }
+  .sbtn:disabled { opacity: 0.22; cursor: default; box-shadow: none; }
+  .sbtn.minus:hover:not(:disabled) {
+    border-color: rgba(255,120,120,0.7);
+    color: #ff9a9a;
+  }
+
+  /* === Задания === */
+  .quest {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    margin-top: 10px;
+    background: rgba(20,32,58,0.7);
+    border: 1px solid rgba(79,195,247,0.2);
+    border-radius: 10px;
+    transition: border-color .2s, background .2s;
+  }
+  .quest.done {
+    background: rgba(24,58,48,0.55);
+    border-color: rgba(80,255,180,0.6);
+    box-shadow: 0 0 18px rgba(80,255,180,0.18);
+  }
+  .quest-icon { font-size: 20px; flex-shrink: 0; }
+  .quest-body { flex: 1; min-width: 0; }
+  .quest-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .quest-name {
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .quest.done .quest-name {
+    text-decoration: line-through;
+    color: #7a9ab8;
+  }
+  .quest-progress {
+    font-size: 12px;
+    color: #9fb8d4;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .quest-bar {
+    height: 6px;
+    background: #0d1a2e;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 6px;
+    border: 1px solid rgba(79,195,247,0.15);
+  }
+  .quest-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2a6fd6, #7fe0ff);
+    box-shadow: 0 0 8px rgba(127,224,255,0.7);
+    transition: width .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .quest.done .quest-bar-fill {
+    background: linear-gradient(90deg, #1fa85f, #2bd67b);
+    box-shadow: 0 0 8px rgba(43,214,123,0.8);
+  }
+  .quest-bottom {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    margin-top: 5px;
+    color: #6b8ab0;
+  }
+  .quest-xp { color: #7fe0ff; font-weight: 700; }
+  .quest.done .quest-xp { color: #2bd67b; }
+  .quest-hint { opacity: 0.65; }
+
+  .btn-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .step-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid rgba(79,195,247,0.35);
+    background: rgba(13,26,46,0.7);
+    color: #7fe0ff;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    transition: all .15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .step-btn:hover:not(:disabled) {
+    border-color: rgba(127,224,255,0.8);
+    background: rgba(30,60,100,0.8);
+    box-shadow: 0 0 12px rgba(127,224,255,0.35);
+  }
+  .step-btn:active:not(:disabled) { transform: scale(0.92); }
+  .step-btn.plus { border-color: rgba(80,255,180,0.5); color: #7ff0c0; }
+  .step-btn.plus:hover:not(:disabled) {
+    border-color: rgba(80,255,180,0.9);
+    background: rgba(24,58,48,0.8);
+    box-shadow: 0 0 12px rgba(80,255,180,0.4);
+  }
+  .step-btn.minus:hover:not(:disabled) {
+    border-color: rgba(255,120,120,0.7);
+    color: #ff9a9a;
+    background: rgba(60,20,20,0.5);
+  }
+  .step-btn:disabled { opacity: 0.25; cursor: default; }
+  .step-btn.just-clicked { animation: btnPop .25s ease; }
+  @keyframes btnPop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.15); box-shadow: 0 0 18px rgba(127,224,255,0.7); }
+    100% { transform: scale(1); }
+  }
+
+  .streak-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    padding: 10px 14px;
+    background: rgba(20,32,58,0.5);
+    border-radius: 10px;
+    border: 1px solid rgba(79,195,247,0.15);
+    font-size: 13px;
+  }
+  .streak-row .label { color: #6b8ab0; letter-spacing: 1px; }
+  .streak-row .value { color: #ffb84d; font-weight: 700; font-size: 15px; text-shadow: 0 0 10px rgba(255,184,77,0.6); }
+
+  .complete-msg {
+    display: none;
+    margin-top: 18px;
+    padding: 14px;
+    text-align: center;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(43,214,123,0.15), rgba(79,195,247,0.15));
+    border: 1px solid rgba(80,255,180,0.7);
+    box-shadow: 0 0 24px rgba(80,255,180,0.3);
+    color: #7ff0c0;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 14px;
+    animation: pulse 1.6s infinite;
+  }
+  .complete-msg.show { display: block; }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 20px rgba(80,255,180,0.25); }
+    50% { box-shadow: 0 0 34px rgba(80,255,180,0.55); }
+  }
+
+  .levelup-flash {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: linear-gradient(135deg, #7c4dff, #4fc3f7);
+    color: #08101c;
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: 2px;
+    padding: 18px 28px;
+    border-radius: 14px;
+    box-shadow: 0 0 60px rgba(124,77,255,0.8);
+    opacity: 0;
+    pointer-events: none;
+    transition: all .4s cubic-bezier(.2,.8,.2,1);
+    z-index: 100;
+    text-align: center;
+    white-space: nowrap;
+    max-width: 90vw;
+  }
+  .levelup-flash.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .footer-note {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 10.5px;
+    color: #3d4d68;
+    letter-spacing: 1px;
+    line-height: 1.6;
+  }
+
+  .actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .action-btn {
+    background: transparent;
+    border: 1px solid rgba(79,195,247,0.3);
+    color: #6b8ab0;
+    font-size: 11px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all .2s;
+  }
+  .action-btn:hover {
+    border-color: rgba(127,224,255,0.7);
+    color: #7fe0ff;
+  }
+  .action-btn.danger:hover {
+    border-color: rgba(255,90,90,0.6);
+    color: #ff8a8a;
+  }
+  .action-btn.install {
+    border-color: rgba(80,255,180,0.5);
+    color: #7ff0c0;
+    background: rgba(24,58,48,0.4);
+    font-weight: 700;
+    display: none;
+  }
+  .action-btn.install.show { display: inline-block; }
+
+  .diag {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 10.5px;
+    letter-spacing: 1px;
+    color: #4a5a75;
+    min-height: 16px;
+    line-height: 1.5;
+  }
+  .diag.ok   { color: #2bd67b; }
+  .diag.warn { color: #ffb84d; }
+  .diag.err  { color: #ff6b6b; }
+</style>
+</head>
+<body>
+<div class="system-window">
+  <h1>СИСТЕМА</h1>
+  <div class="subtitle">Дневное задание</div>
+  <div class="date" id="dateLabel"></div>
+
+  <div class="player">
+    <div class="player-top">
+      <div>
+        <div class="level-label">Уровень</div>
+        <div class="level-value" id="levelValue">1</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="level-label">Ранг</div>
+        <div class="rank-badge" id="rankBadge">E</div>
+      </div>
+    </div>
+    <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+    <div class="xp-text">
+      <span id="xpText">0 / 100 XP</span>
+      <span id="xpTotal">Всего: 0 XP</span>
+    </div>
+  </div>
+
+  <div class="section-title">— Характеристики —</div>
+  <div class="stat-points-banner" id="statPointsBanner">
+    <span>✨ Очки характеристик</span>
+    <span class="stat-points-value" id="statPointsValue">0</span>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-head"><span class="stat-icon">💪</span> Сила</div>
+      <div class="stat-foot">
+        <span class="stat-val" id="stat-str">10</span>
+        <div class="stat-ctrl">
+          <button class="sbtn minus" data-stat="str" data-dir="-1" aria-label="Уменьшить силу">−</button>
+          <button class="sbtn plus" data-stat="str" data-dir="1" aria-label="Увеличить силу">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-head"><span class="stat-icon">⚡</span> Выносливость</div>
+      <div class="stat-foot">
+        <span class="stat-val" id="stat-end">10</span>
+        <div class="stat-ctrl">
+          <button class="sbtn minus" data-stat="end" data-dir="-1" aria-label="Уменьшить выносливость">−</button>
+          <button class="sbtn plus" data-stat="end" data-dir="1" aria-label="Увеличить выносливость">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-head"><span class="stat-icon">🏃</span> Ловкость</div>
+      <div class="stat-foot">
+        <span class="stat-val" id="stat-agi">10</span>
+        <div class="stat-ctrl">
+          <button class="sbtn minus" data-stat="agi" data-dir="-1" aria-label="Уменьшить ловкость">−</button>
+          <button class="sbtn plus" data-stat="agi" data-dir="1" aria-label="Увеличить ловкость">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-head"><span class="stat-icon">🧠</span> Интеллект</div>
+      <div class="stat-foot">
+        <span class="stat-val" id="stat-int">10</span>
+        <div class="stat-ctrl">
+          <button class="sbtn minus" data-stat="int" data-dir="-1" aria-label="Уменьшить интеллект">−</button>
+          <button class="sbtn plus" data-stat="int" data-dir="1" aria-label="Увеличить интеллект">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">— Задания на сегодня —</div>
+  <div id="questList"></div>
+
+  <div class="streak-row">
+    <span class="label">🔥 Серия дней</span>
+    <span class="value" id="streakValue">0</span>
+  </div>
+
+  <div class="complete-msg" id="completeMsg">ДНЕВНОЕ ЗАДАНИЕ ВЫПОЛНЕНО</div>
+
+  <div class="footer-note">
+    «Если не выполнить задание — ты будешь наказан».
+  </div>
+
+  <div class="actions">
+    <button class="action-btn install" id="installBtn">⬇ Установить приложение</button>
+    <button class="action-btn" id="exportBtn">💾 Бэкап</button>
+    <button class="action-btn" id="importBtn">📂 Загрузить</button>
+    <button class="action-btn danger" id="resetBtn">Сбросить</button>
+  </div>
+  <input type="file" id="fileInput" accept="application/json,.json" style="display:none">
+  <div class="diag" id="diag">…</div>
+</div>
+
+<div class="levelup-flash" id="levelupFlash">УРОВЕНЬ ПОВЫШЕН</div>
+
+<script>
+const TASKS = [
+  { id: 'pushups', icon: '💪', name: '100 отжиманий', unit: '',     target: 100, step: 5,  xp: 25, stat: 'Сила' },
+  { id: 'squats',  icon: '🦵', name: '100 приседаний', unit: '',    target: 100, step: 5,  xp: 25, stat: 'Выносливость' },
+  { id: 'abs',     icon: '🔥', name: '100 на пресс',   unit: '',    target: 100, step: 5,  xp: 25, stat: 'Ловкость' },
+  { id: 'study',   icon: '📚', name: '3 часа учёбы',   unit: ' мин', target: 180, step: 15, xp: 25, stat: 'Интеллект' },
+];
+
+const STORAGE_KEY = 'sl_quest_tracker_v3';
+const LEGACY_KEY = 'sl_quest_tracker_v2';
+const XP_PER_LEVEL = 100;
+const BASE_STAT = 10;
+const POINTS_PER_LEVEL = 3;
+
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' +
+    String(d.getMonth() + 1).padStart(2, '0') + '-' +
+    String(d.getDate()).padStart(2, '0');
+}
+function yesterdayStr() {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  return d.getFullYear() + '-' +
+    String(d.getMonth() + 1).padStart(2, '0') + '-' +
+    String(d.getDate()).padStart(2, '0');
+}
+
+function defaultStats() {
+  return { str: BASE_STAT, end: BASE_STAT, agi: BASE_STAT, int: BASE_STAT };
+}
+
+function defaultState() {
+  return {
+    totalXP: 0,
+    highestLevel: 1,
+    statPoints: 0,
+    stats: defaultStats(),
+    streak: 0,
+    lastCompleteDate: null,
+    date: todayStr(),
+    progress: {},
+    _ts: 0
+  };
+}
+
+function normalizeState(s) {
+  if (!s || typeof s !== 'object') return defaultState();
+  const out = {
+    totalXP: typeof s.totalXP === 'number' ? s.totalXP : 0,
+    highestLevel: typeof s.highestLevel === 'number' ? s.highestLevel : 1,
+    statPoints: typeof s.statPoints === 'number' ? s.statPoints : 0,
+    stats: (s.stats && typeof s.stats === 'object') ? {
+      str: typeof s.stats.str === 'number' ? s.stats.str : BASE_STAT,
+      end: typeof s.stats.end === 'number' ? s.stats.end : BASE_STAT,
+      agi: typeof s.stats.agi === 'number' ? s.stats.agi : BASE_STAT,
+      int: typeof s.stats.int === 'number' ? s.stats.int : BASE_STAT
+    } : defaultStats(),
+    streak: typeof s.streak === 'number' ? s.streak : 0,
+    lastCompleteDate: s.lastCompleteDate || null,
+    date: s.date || todayStr(),
+    progress: (s.progress && typeof s.progress === 'object') ? s.progress : {},
+    _ts: typeof s._ts === 'number' ? s._ts : 0
+  };
+
+  // Миграция со старой версии: начисляем очки за уже достигнутые уровни
+  if (typeof s.highestLevel !== 'number') {
+    const curLvl = Math.floor(out.totalXP / XP_PER_LEVEL) + 1;
+    out.highestLevel = curLvl;
+    out.statPoints = Math.max(0, (curLvl - 1) * POINTS_PER_LEVEL);
+  }
+  if (out.highestLevel < 1) out.highestLevel = 1;
+
+  if (out.date !== todayStr()) { out.date = todayStr(); out.progress = {}; }
+  if (out.lastCompleteDate && out.lastCompleteDate !== todayStr() && out.lastCompleteDate !== yesterdayStr()) {
+    out.streak = 0;
+  }
+  return out;
+}
+
+function readLS() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+function readHash() {
+  try {
+    const m = location.hash.match(/state=([^&]+)/);
+    return m ? JSON.parse(decodeURIComponent(m[1])) : null;
+  } catch (e) { return null; }
+}
+function loadAny() {
+  const ls = readLS(), h = readHash();
+  if (ls && h) return ((ls._ts || 0) >= (h._ts || 0)) ? ls : h;
+  return ls || h || null;
+}
+function save() {
+  state._ts = Date.now();
+  const json = JSON.stringify(state);
+  try {
+    localStorage.setItem(STORAGE_KEY, json);
+    if (location.hash.indexOf('state=') !== -1) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    }
+    updateDiag();
+    return;
+  } catch (e) {}
+  try {
+    history.replaceState(null, '', '#state=' + encodeURIComponent(json));
+  } catch (e) {
+    try { location.hash = 'state=' + encodeURIComponent(json); } catch (e2) {}
+  }
+  updateDiag();
+}
+
+let state = normalizeState(loadAny() || defaultState());
+
+function xpForTask(t) {
+  const p = Math.min(Number(state.progress[t.id]) || 0, t.target);
+  return Math.floor(p / t.target * t.xp);
+}
+function computeTodayXP() { return TASKS.reduce((s, t) => s + xpForTask(t), 0); }
+function levelInfo() {
+  const level = Math.floor(state.totalXP / XP_PER_LEVEL) + 1;
+  return { level, inLevel: state.totalXP % XP_PER_LEVEL };
+}
+function rankOf(level) {
+  if (level <= 5) return 'E';
+  if (level <= 10) return 'D';
+  if (level <= 15) return 'C';
+  if (level <= 20) return 'B';
+  if (level <= 30) return 'A';
+  return 'S';
+}
+
+const questList = document.getElementById('questList');
+const questEls = {};
+
+function buildQuests() {
+  TASKS.forEach(t => {
+    const el = document.createElement('div');
+    el.className = 'quest';
+    el.dataset.id = t.id;
+    el.innerHTML = `
+      <div class="quest-icon">${t.icon}</div>
+      <div class="quest-body">
+        <div class="quest-top">
+          <span class="quest-name">${t.name}</span>
+          <span class="quest-progress">0 / ${t.target}${t.unit}</span>
+        </div>
+        <div class="quest-bar"><div class="quest-bar-fill"></div></div>
+        <div class="quest-bottom">
+          <span class="quest-xp">+0 XP</span>
+          <span class="quest-hint">шаг +${t.step}${t.unit} · ${t.stat}</span>
+        </div>
+      </div>
+      <div class="btn-col">
+        <button class="step-btn plus" type="button" aria-label="Добавить">+</button>
+        <button class="step-btn minus" type="button" aria-label="Отменить">−</button>
+      </div>
+    `;
+    const plusBtn = el.querySelector('.step-btn.plus');
+    const minusBtn = el.querySelector('.step-btn.minus');
+    plusBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); flashBtn(plusBtn); changeProgress(t, +1); });
+    minusBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); flashBtn(minusBtn); changeProgress(t, -1); });
+    questList.appendChild(el);
+    questEls[t.id] = el;
+  });
+}
+
+function flashBtn(btn) {
+  btn.classList.remove('just-clicked');
+  void btn.offsetWidth;
+  btn.classList.add('just-clicked');
+  setTimeout(() => btn.classList.remove('just-clicked'), 300);
+}
+
+function changeProgress(t, dir) {
+  try {
+    const prevLevel = levelInfo().level;
+    const prevXP = computeTodayXP();
+    let cur = Number(state.progress[t.id]) || 0;
+    cur += dir * t.step;
+    if (cur < 0) cur = 0;
+    if (cur > t.target) cur = t.target;
+    state.progress[t.id] = cur;
+    state.totalXP += (computeTodayXP() - prevXP);
+    if (state.totalXP < 0) state.totalXP = 0;
+    checkDayComplete();
+
+    // Начисление очков характеристик за новый уровень
+    const newLevel = levelInfo().level;
+    let leveledUp = false;
+    let gainedPoints = 0;
+    if (newLevel > state.highestLevel) {
+      gainedPoints = (newLevel - state.highestLevel) * POINTS_PER_LEVEL;
+      state.highestLevel = newLevel;
+      state.statPoints += gainedPoints;
+      leveledUp = true;
+    }
+
+    render();
+    save();
+
+    if (leveledUp) {
+      showLevelUp(newLevel, gainedPoints);
+    }
+  } catch (err) {
+    console.error(err);
+    setDiag('Ошибка: ' + err.message, 'err');
+  }
+}
+
+function allocateStat(statKey, dir) {
+  try {
+    if (dir > 0) {
+      if (state.statPoints <= 0) return;
+      state.stats[statKey] = (state.stats[statKey] || BASE_STAT) + 1;
+      state.statPoints -= 1;
+    } else if (dir < 0) {
+      if ((state.stats[statKey] || BASE_STAT) <= BASE_STAT) return;
+      state.stats[statKey] -= 1;
+      state.statPoints += 1;
+    }
+    render();
+    save();
+  } catch (err) {
+    console.error(err);
+    setDiag('Ошибка распределения: ' + err.message, 'err');
+  }
+}
+
+function checkDayComplete() {
+  const allDone = TASKS.every(t => (Number(state.progress[t.id]) || 0) >= t.target);
+  if (allDone && state.lastCompleteDate !== todayStr()) {
+    state.streak += 1;
+    state.lastCompleteDate = todayStr();
+  }
+}
+
+let levelUpTimer = null;
+function showLevelUp(level, pts) {
+  const flash = document.getElementById('levelupFlash');
+  flash.innerHTML = 'УРОВЕНЬ ' + level + '!<br><span style="font-size:13px;font-weight:700;">+' + pts + ' очка характеристик</span>';
+  flash.classList.add('show');
+  clearTimeout(levelUpTimer);
+  levelUpTimer = setTimeout(() => flash.classList.remove('show'), 2000);
+}
+
+function setDiag(text, cls) {
+  const d = document.getElementById('diag');
+  d.textContent = text;
+  d.className = 'diag' + (cls ? ' ' + cls : '');
+}
+function updateDiag() {
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    setDiag('✓ Сохранение работает', 'ok');
+  } else if (location.protocol === 'file:') {
+    setDiag('💾 Открыто локально — сохранение через адрес', 'warn');
+  } else {
+    setDiag('…', '');
+  }
+}
+
+function render() {
+  try {
+    const { level, inLevel } = levelInfo();
+    document.getElementById('levelValue').textContent = level;
+    document.getElementById('rankBadge').textContent = rankOf(level);
+    document.getElementById('xpFill').style.width = (inLevel / XP_PER_LEVEL * 100) + '%';
+    document.getElementById('xpText').textContent = inLevel + ' / ' + XP_PER_LEVEL + ' XP';
+    document.getElementById('xpTotal').textContent = 'Всего: ' + state.totalXP + ' XP';
+    document.getElementById('streakValue').textContent = state.streak;
+
+    // Характеристики
+    document.getElementById('statPointsValue').textContent = state.statPoints;
+    document.getElementById('statPointsBanner').classList.toggle('has-points', state.statPoints > 0);
+
+    ['str', 'end', 'agi', 'int'].forEach(k => {
+      const valEl = document.getElementById('stat-' + k);
+      if (valEl) valEl.textContent = state.stats[k];
+    });
+
+    document.querySelectorAll('.sbtn').forEach(btn => {
+      const key = btn.dataset.stat;
+      const dir = Number(btn.dataset.dir);
+      if (dir > 0) {
+        btn.disabled = state.statPoints <= 0;
+      } else {
+        btn.disabled = (state.stats[key] || BASE_STAT) <= BASE_STAT;
+      }
+    });
+
+    // Задания
+    TASKS.forEach(t => {
+      const el = questEls[t.id];
+      if (!el) return;
+      const p = Math.min(Number(state.progress[t.id]) || 0, t.target);
+      const done = p >= t.target;
+      const earned = xpForTask(t);
+      el.classList.toggle('done', done);
+      el.querySelector('.quest-progress').textContent = p + ' / ' + t.target + t.unit;
+      el.querySelector('.quest-bar-fill').style.width = (p / t.target * 100) + '%';
+      el.querySelector('.quest-xp').textContent = '+' + earned + ' XP';
+      el.querySelector('.quest-hint').textContent = done
+        ? 'выполнено ✓ · ' + t.stat
+        : 'шаг +' + t.step + t.unit + ' · ' + t.stat;
+      el.querySelector('.step-btn.minus').disabled = p === 0;
+      el.querySelector('.step-btn.plus').disabled = done;
+    });
+
+    const allDone = TASKS.every(t => (Number(state.progress[t.id]) || 0) >= t.target);
+    document.getElementById('completeMsg').classList.toggle('show', allDone);
+
+    const d = new Date();
+    const months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+    document.getElementById('dateLabel').textContent = d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+  } catch (err) {
+    console.error(err);
+    setDiag('Ошибка отрисовки: ' + err.message, 'err');
+  }
+}
+
+// Обработчики кнопок характеристик
+document.querySelectorAll('.sbtn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const key = btn.dataset.stat;
+    const dir = Number(btn.dataset.dir);
+    allocateStat(key, dir);
+  });
+});
+
+document.getElementById('exportBtn').addEventListener('click', () => {
+  try {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'solo-leveling-' + todayStr() + '.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setDiag('💾 Бэкап сохранён', 'ok');
+  } catch (e) { setDiag('Ошибка: ' + e.message, 'err'); }
+});
+document.getElementById('importBtn').addEventListener('click', () => document.getElementById('fileInput').click());
+document.getElementById('fileInput').addEventListener('change', (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      state = normalizeState(JSON.parse(reader.result));
+      save(); render();
+      setDiag('📂 Прогресс загружен', 'ok');
+    } catch (err) { setDiag('Ошибка: ' + err.message, 'err'); }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (confirm('Сбросить весь прогресс, характеристики и уровень?')) {
+    state = defaultState();
+    save(); render();
+    setDiag('Сброшено', 'warn');
+  }
+});
+
+window.addEventListener('hashchange', () => {
+  const h = readHash();
+  if (h) {
+    const inc = normalizeState(h);
+    if ((inc._ts || 0) > (state._ts || 0)) { state = inc; render(); }
+  }
+});
+
+// ===== PWA: манифест через data URI =====
+(function injectManifest() {
+  const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect fill='%2316213e' width='192' height='192' rx='40'/%3E%3Ctext x='96' y='132' font-size='110' text-anchor='middle' fill='%237fe0ff' font-family='sans-serif' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E";
+  const manifest = {
+    name: "Solo Leveling — Система",
+    short_name: "SL Система",
+    description: "Дневные задания и характеристики в стиле Solo Leveling",
+    start_url: ".",
+    scope: ".",
+    display: "standalone",
+    orientation: "portrait",
+    background_color: "#0a0e1a",
+    theme_color: "#16213e",
+    icons: [
+      { src: iconSvg, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+      { src: iconSvg, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+    ]
+  };
+  const url = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
+  const link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = url;
+  document.head.appendChild(link);
+})();
+
+// ===== PWA: установка =====
+let deferredPrompt = null;
+const installBtn = document.getElementById('installBtn');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.classList.add('show');
+});
+
+installBtn.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  if (outcome === 'accepted') {
+    installBtn.classList.remove('show');
+    setDiag('✓ Приложение установлено', 'ok');
+  }
+  deferredPrompt = null;
+});
+
+window.addEventListener('appinstalled', () => {
+  installBtn.classList.remove('show');
+  setDiag('✓ Приложение установлено', 'ok');
+});
+
+buildQuests();
+render();
+updateDiag();
+</script>
+</body>
+</html>
